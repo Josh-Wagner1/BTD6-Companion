@@ -47,8 +47,8 @@ export default defineConfig({
     },
     server: {
         proxy: {
-            '^/weatherforecast': {
-                target,
+            '^/api': {
+                target: 'https://localhost:7122',
                 secure: false
             }
         },

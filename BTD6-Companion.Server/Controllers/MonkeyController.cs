@@ -1,30 +1,74 @@
-﻿using BTD6_Companion.Models;
-using BTD6_Companion.Server.Models;
+﻿using BTD6_Companion.Server.Models;
+using BTD6_Companion.Server.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BTD6_Companion.Server.Controllers
 {
-	[ApiController]
-	[Route("[controller]")]
-	public class MonkeyController : ControllerBase
-	{
-        // TODO Create database solution with CRUD operations
+    [ApiController]
+    [Route("api/[controller]")]
+    public class MonkeyController : ControllerBase
+    {
+        private readonly MonkeyService _service;
 
-        // Temp testing solution includes 1 monkey from each class
-
-        private static readonly IEnumerable<MonkeyModel> Items = new[]
+        public MonkeyController(MonkeyService service)
         {
-            new MonkeyModel(1, "Dart Monkey", "Primary", 1.0, 'q', new List<UpgradeModel>()),
-            new MonkeyModel(2, "Sniper Monkey", "Military", 1.0, 'z', new List<UpgradeModel>()),
-            new MonkeyModel(3, "Wizard Monkey", "Magic", 1.0, 'a', new List<UpgradeModel>()),
-            new MonkeyModel(4, "Engineer Monkey", "Support", 10.0, 'l', new List<UpgradeModel>())
-        };
+            _service = service;
+        }
 
-        [HttpGet("{Id:int}")]
-        public MonkeyModel[] Get(int Id)
+        // GET ALL:
+        [HttpGet]
+        public ActionResult<List<MonkeyModel>> GetAll()
         {
-            MonkeyModel[] items = Items.Where(i => i.Id == Id).ToArray();
-            return items;
+            return Ok(_service.GetAll());
+        }
+
+        // GET 1:
+        [HttpGet("{id}")]
+        public ActionResult<MonkeyModel> GetById(int id)
+        {
+            var monkey = _service.GetById(id);
+
+            if (monkey == null)
+                return NotFound();
+
+            return Ok(monkey);
+        }
+
+        // POST:
+        [HttpPost]
+        public ActionResult<MonkeyModel> Create(MonkeyModel monkey)
+        {
+            var createdMonkey = _service.Create(monkey);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = createdMonkey.Id },
+                createdMonkey
+            );
+        }
+
+        // PUT:
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, MonkeyModel monkey)
+        {
+            bool success = _service.Update(id, monkey);
+
+            if (!success)
+                return NotFound();
+
+            return NoContent();
+        }
+
+        // DELETE:
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            bool success = _service.Delete(id);
+
+            if (!success)
+                return NotFound();
+
+            return NoContent();
         }
     }
 }
