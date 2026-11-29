@@ -3,10 +3,10 @@ import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 
 const images = import.meta.glob(
-    '../assets/pageIcons/*.{png,jpg,jpeg,svg}',
+    "../assets/pageIcons/*.{png,jpg,jpeg,svg}",
     {
         eager: true,
-        import: 'default'
+        import: "default"
     }
 );
 
@@ -33,14 +33,14 @@ function Monkeys() {
                 <Navbar />
             </div>
 
-            <div className="content">
-                <div className="box">
+            <div className="page-container">
+                <div className="panel">
                     <h1>Monkeys</h1>
 
-                    <div className="boxContent">
+                    <div className="panel-content grid-layout">
                         {monkeys.map(monkey => (
-                            <div className="boxItem">
-                                <img src={images['../assets/pageIcons/Monkeys.png']} alt="Monkeys"></img>
+                            <div className="grid-item">
+                                <img src={images["../assets/pageIcons/Monkeys.png"]} alt="Monkeys"></img>
                                 <p>{monkey.name}</p>
                             </div>
                         ))}

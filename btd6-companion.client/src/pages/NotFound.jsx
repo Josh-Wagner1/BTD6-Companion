@@ -9,8 +9,8 @@ const Events = () => {
                 <Navbar />
             </div>
 
-            <div className="content">
-                <div className="box">
+            <div className="page-container">
+                <div className="panel">
                     <h1>These aren't the monkeys you are looking for...</h1>
                     <p>Page is Invalid/doesn't exist</p>
                 </div>

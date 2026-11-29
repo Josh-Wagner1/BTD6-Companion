@@ -1,13 +1,13 @@
-import React from 'react';
-import Navbar from '../components/Navbar.jsx';
-import Footer from '../components/Footer.jsx';
-import EventBox from '../components/EventBox.jsx';
+import React from "react";
+import Navbar from "../components/Navbar.jsx";
+import Footer from "../components/Footer.jsx";
+import EventBox from "../components/EventBox.jsx";
 
 const images = import.meta.glob(
-    '../assets/eventIcons/*.{png,jpg,jpeg,svg}',
+    "../assets/eventIcons/*.{png,jpg,jpeg,svg}",
     {
         eager: true,
-        import: 'default'
+        import: "default"
     }
 );
 
@@ -18,7 +18,7 @@ const Events = () => {
                 <Navbar />
             </div>
 
-            <div className="content">
+            <div className="page-container">
                 <EventBox />
             </div>
 

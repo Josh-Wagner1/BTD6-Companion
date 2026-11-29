@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+
+h1, h2, h3, a {
+    color: var(--text);
+    text-shadow: -1px -1px 0 var(--shadow), 1px -1px 0 var(--shadow), -1px 1px 0 var(--shadow), 1px 1px 0 var(--shadow);
+}
+
+p {
+    color: var(--text);
+    font-size: 14px;
+    text-shadow: -1px -1px 0 var(--shadow), 1px -1px 0 var(--shadow), -1px 1px 0 var(--shadow), 1px 1px 0 var(--shadow);
+    padding: 5px;
+}
+
+li {
+    color: var(--text);
+    font-size: 14px;
+    text-shadow: -1px -1px 0 var(--shadow), 1px -1px 0 var(--shadow), -1px 1px 0 var(--shadow), 1px 1px 0 var(--shadow);
+}
+
+ul {
+    list-style-position: inside;
+    padding-left: 0;
+    margin: 0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Luckiest Guy';
+}

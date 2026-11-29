@@ -10,8 +10,8 @@ const images = import.meta.glob(
 
 const EventBox = () => {
     return (
-        <div className='box'>
-            <div className='boxTable'>
+        <div className="panel">
+            <div className="boxTable">
                 <div className="headerCell">
                     <h2>Active</h2>
                 </div>
