@@ -22,11 +22,23 @@ namespace BTD6_Companion.Server.Controllers
             return Ok(_service.GetAll());
         }
 
-        // GET 1:
-        [HttpGet("{id}")]
+        // GET 1 by id:
+        [HttpGet("{id:int}")]
         public ActionResult<MonkeyModel> GetById(int id)
         {
             var monkey = _service.GetById(id);
+
+            if (monkey == null)
+                return NotFound();
+
+            return Ok(monkey);
+        }
+
+        // GET 1 by name:
+        [HttpGet("{name}")]
+        public ActionResult<MonkeyModel> GetByName(string name)
+        {
+            var monkey = _service.GetByName(name);
 
             if (monkey == null)
                 return NotFound();

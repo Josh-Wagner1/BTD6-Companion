@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 
 const images = import.meta.glob(
-    "../assets/pageIcons/*.{png,jpg,jpeg,svg}",
+    "../assets/towerArt/icon/*.{png,jpg,jpeg,svg}",
     {
         eager: true,
         import: "default"
@@ -34,16 +35,75 @@ function Monkeys() {
             </div>
 
             <div className="page-container">
-                <div className="panel">
-                    <h1>Monkeys</h1>
+                <div className="panel panel--blank">
+                    <h1 className="panel-heading">Monkeys</h1>
 
-                    <div className="panel-content grid-layout">
-                        {monkeys.map(monkey => (
-                            <div className="grid-item">
-                                <img src={images["../assets/pageIcons/Monkeys.png"]} alt="Monkeys"></img>
-                                <p>{monkey.name}</p>
-                            </div>
+                    <h2 className="panel-heading">Primary</h2>
+
+                    <div className="panel-content panel-content--blank grid-layout">
+                        {monkeys
+                            .filter(monkey => monkey.category === "Primary")
+                            .map(monkey => (
+                                <Link
+                                    to={`/monkeys/${encodeURIComponent(monkey.name)}`}
+                                >
+                                    <div className="grid-item--blank">
+                                        <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
+                                        <p>{monkey.name}</p>
+                                    </div>
+                                </Link>
                         ))}
+                    </div>
+
+                    <h2 className="panel-heading">Military</h2>
+
+                    <div className="panel-content panel-content--blank grid-layout">
+                        {monkeys
+                            .filter(monkey => monkey.category === "Military")
+                            .map(monkey => (
+                                <Link
+                                    to={`/monkeys/${encodeURIComponent(monkey.name)}`}
+                                >
+                                    <div className="grid-item--blank">
+                                        <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
+                                        <p>{monkey.name}</p>
+                                    </div>
+                                </Link>
+                            ))}
+                    </div>
+
+                    <h2 className="panel-heading">Magic</h2>
+
+                    <div className="panel-content panel-content--blank grid-layout">
+                        {monkeys
+                            .filter(monkey => monkey.category === "Magic")
+                            .map(monkey => (
+                                <Link
+                                    to={`/monkeys/${encodeURIComponent(monkey.name)}`}
+                                >
+                                    <div className="grid-item--blank">
+                                        <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
+                                        <p>{monkey.name}</p>
+                                    </div>
+                                </Link>
+                            ))}
+                    </div>
+
+                    <h2 className="panel-heading">Support</h2>
+
+                    <div className="panel-content panel-content--blank grid-layout">
+                        {monkeys
+                            .filter(monkey => monkey.category === "Support")
+                            .map(monkey => (
+                                <Link
+                                    to={`/monkeys/${encodeURIComponent(monkey.name)}`}
+                                >
+                                    <div className="grid-item--blank">
+                                        <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
+                                        <p>{monkey.name}</p>
+                                    </div>
+                                </Link>
+                            ))}
                     </div>
                 </div>
             </div>

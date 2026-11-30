@@ -17,10 +17,16 @@
         1px 1px 0 var(--panel-shadow);
 }
 
+.panel--blank {
+    background-color: transparent;
+    box-shadow: none;
+}
+
 .panel-heading {
     width: 95%;
     text-align: left;
-    padding: 0px 0px 10px 0px;
+    padding: 10px 0px;
+    gap: 15px;
 }
 
 .panel-content {
@@ -30,7 +36,11 @@
     background-color: var(--panel-content);
 }
 
-/* grid panel */
+.panel-content--blank {
+    background-color: transparent;
+}
+
+/* grid panel used for main page navigation */
 
 .grid-layout {
     padding: 10px 0px;
@@ -58,7 +68,25 @@
     min-width: 60px;
 }
 
-/* "headline" = text + image panel */
+.grid-item--blank {
+    padding: 10px;
+    grid-template-columns: 1fr;
+    height: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grid-item--blank img {
+    height: auto;
+    width: auto;
+    max-height: 90px;
+    max-width: 90px;
+    background-color: var(--boxHead);
+}
+
+/* "headline" = text + image panel for update notes */
 
 .headline-layout {
     display: grid;
@@ -94,6 +122,9 @@
     min-height: 300px;
     min-width: 300px;
 }
+
+/* */
+
 
 /* Other styles TBD */
 

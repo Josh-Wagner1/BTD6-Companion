@@ -38,16 +38,27 @@ namespace BTD6_Companion.Server.Services
             new MonkeyModel(26, "Beast Handler", "Support", 56.0, null, []),
         };
 
-        // READ ALL
+        // READ All
         public List<MonkeyModel> GetAll()
         {
             return monkeys;
         }
 
-        // READ 1
+        // READ 1 by id
         public MonkeyModel? GetById(int id)
         {
             return monkeys.FirstOrDefault(m => m.Id == id);
+        }
+
+        // READ 1 by name
+        public MonkeyModel? GetByName(string name)
+        {
+            return monkeys.FirstOrDefault(
+                m => m.Name.Equals(
+                    name,
+                    StringComparison.OrdinalIgnoreCase
+                )
+            );
         }
 
         // CREATE
