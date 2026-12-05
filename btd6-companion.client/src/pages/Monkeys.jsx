@@ -49,7 +49,7 @@ function Monkeys() {
                                 >
                                     <div className="grid-item--blank">
                                         <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
-                                        <p>{monkey.name}</p>
+                                        <p>{monkey.name.replaceAll("_", " ")}</p>
                                     </div>
                                 </Link>
                         ))}
@@ -62,11 +62,11 @@ function Monkeys() {
                             .filter(monkey => monkey.category === "Military")
                             .map(monkey => (
                                 <Link
-                                    to={`/monkeys/${encodeURIComponent(monkey.name)}`}
+                                    to={`/monkeys/${monkey.name}`}
                                 >
                                     <div className="grid-item--blank">
                                         <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
-                                        <p>{monkey.name}</p>
+                                        <p>{monkey.name.replaceAll("_", " ")}</p>
                                     </div>
                                 </Link>
                             ))}
@@ -83,7 +83,7 @@ function Monkeys() {
                                 >
                                     <div className="grid-item--blank">
                                         <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
-                                        <p>{monkey.name}</p>
+                                        <p>{monkey.name.replaceAll("_", " ")}</p>
                                     </div>
                                 </Link>
                             ))}
@@ -100,7 +100,7 @@ function Monkeys() {
                                 >
                                     <div className="grid-item--blank">
                                         <img src={images[`../assets/towerArt/icon/${monkey.name}.png`]} alt={monkey.name}></img>
-                                        <p>{monkey.name}</p>
+                                        <p>{monkey.name.replaceAll("_", " ")}</p>
                                     </div>
                                 </Link>
                             ))}

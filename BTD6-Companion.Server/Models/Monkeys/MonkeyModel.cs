@@ -1,13 +1,16 @@
-﻿namespace BTD6_Companion.Server.Models
+﻿using BTD6_Companion.Server.Models.Monkeys;
+
+namespace BTD6_Companion.Server.Models.Base
 {
     public class MonkeyModel
     {
-        // Universal Attributes - See UpgradeModel for specific attributes
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Category { get; set; }
+        public int Id { get; set; } // PK
+
+        public string Name { get; set; } = string.Empty;  // Loose PK
+        public string Category { get; set; } = string.Empty;
         public double Debut { get; set; }
         public char? Hotkey { get; set; }
+
         public List<UpgradeModel>? Upgrades { get; set; }
 
         public MonkeyModel(int id, string name, string category, double debut, char? hotkey, List<UpgradeModel>? upgrades)

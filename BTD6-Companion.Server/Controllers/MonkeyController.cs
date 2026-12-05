@@ -1,4 +1,4 @@
-﻿using BTD6_Companion.Server.Models;
+﻿using BTD6_Companion.Server.Models.Base;
 using BTD6_Companion.Server.Services;
 using Microsoft.AspNetCore.Mvc;
 

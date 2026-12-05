@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
+import ProfileCard from "../components/ProfileCard.jsx";
 
 const images = import.meta.glob(
     "../assets/towerArt/upgrades/*.{png,jpg,jpeg,svg}",
@@ -18,7 +19,7 @@ function MonkeyProfile() {
     const [monkey, setMonkey] = useState(null);
 
     useEffect(() => {
-        fetch(`/api/monkey/${encodeURIComponent(name)}`)
+        fetch(`/api/monkey/${name}`)
             .then(response => {
                 if (!response.ok)
                     throw new Error("Monkey not found");
@@ -33,16 +34,20 @@ function MonkeyProfile() {
     if (!monkey) return <p>Loading...</p>;
 
     return (
-        <div>
+        <div className="app">
+            <div>
+                <Navbar />
+            </div>
 
-            <h1>{monkey.name}</h1>
+            <div className="page-container">
 
-            <p>Category: {monkey.category}</p>
+                <ProfileCard monkey = { monkey } />
+               
+            </div>
 
-            <p>Debut: {monkey.debut}</p>
-
-            <p>Hotkey: {monkey.hotkey}</p>
-
+            <div>
+                <Footer />
+            </div>
         </div>
     );
 }

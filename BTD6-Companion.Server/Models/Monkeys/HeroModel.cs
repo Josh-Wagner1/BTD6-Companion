@@ -1,7 +1,6 @@
-﻿using BTD6_Companion.Server.Models;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 
-namespace BTD6_Companion.Models
+namespace BTD6_Companion.Server.Models.Monkeys
 {
     public class HeroModel
     {
