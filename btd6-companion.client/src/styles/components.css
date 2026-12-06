@@ -40,6 +40,90 @@
     background-color: transparent;
 }
 
+.card {
+    margin: 40px auto 0;
+    padding: 10px;
+    width: 33%;
+    min-width: 33%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: var(--boxHead);
+    box-shadow: 
+        -1px -1px 0 var(--panel-shadow),
+        1px -1px 0 var(--panel-shadow),
+        -1px 1px 0 var(--panel-shadow),
+        1px 1px 0 var(--panel-shadow);
+}
+
+.card-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.card-table tr {
+    box-shadow: -2px -2px 0 var(--panel), 2px -2px 0 var(--panel), -2px 2px 0 var(--panel), 2px 2px 0 var(--panel);
+}
+
+.card-table th {
+    padding: 10px;
+    text-align: center;
+    background-color: var(--panel-heading);
+}
+
+.card-table td {
+    padding: 10px;
+    text-align: left;
+    background-color: var(--panel-content);
+}
+
+.card-table img {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+}
+
+.image-icon {
+    text-align: center;
+}
+
+.image-text {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+}
+
+.image-text img {
+    max-width: 50px;
+    max-height: 50px;
+}
+
+/* Overlaying image css*/
+.image-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.image-container img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.base-image {
+    z-index: 1;
+}
+
+.overlay-image {
+    z-index: 2;
+}
+
 /* grid panel used for main page navigation defaults to 6 */
 
 .grid-layout {
@@ -47,10 +131,6 @@
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
-}
-
-.grid-layout--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .grid-item {

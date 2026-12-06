@@ -1,5 +1,3 @@
-using BTD6_Companion.Server.Models.Attacks.Addons;
-
 namespace BTD6_Companion.Server.Models.Attacks
 {
     public class AttackModel
@@ -10,14 +8,26 @@ namespace BTD6_Companion.Server.Models.Attacks
 
         public string Name { get; set; } = string.Empty;
         public double Cooldown { get; set; }
-        public string Description { get; set; } = string.Empty;
 
         // Addon models
-        public ProjectileModel? Projectile { get; set; }
-        public ProjectileModel? MiniProjectile { get; set; }
+        public AddonModel? Projectile { get; set; }
+        public AddonModel? MiniProjectile { get; set; }
+        public AddonModel? Explosion { get; set; }
 
-        // TODO
-        // Explosion model
-        // DOT model
+        public AttackModel(int id,
+                           int upgradeId,
+                           string source,
+                           string name,
+                           double cooldown,
+                           AddonModel? projectile,
+                           AddonModel? miniProjectile = null) {
+            Id = id;
+            UpgradeId = upgradeId;
+            Source = source;
+            Name = name;
+            Cooldown = cooldown;
+            Projectile = projectile;
+            MiniProjectile = miniProjectile;
+        }
     }
 }

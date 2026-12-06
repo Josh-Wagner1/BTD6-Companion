@@ -4,6 +4,10 @@ import { useParams } from "react-router";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import ProfileCard from "../components/ProfileCard.jsx";
+import MonkeyUpgrades from "../components/MonkeyUpgrades.jsx";
+
+import UpgradeContainer from "../assets/UI/UpgradeContainer.png";
+import UpgradeContainerT5 from "../assets/UI/UpgradeContainerT5.png";
 
 const images = import.meta.glob(
     "../assets/towerArt/upgrades/*.{png,jpg,jpeg,svg}",
@@ -12,6 +16,8 @@ const images = import.meta.glob(
         import: "default"
     }
 );
+
+
 
 function MonkeyProfile() {
 
@@ -33,6 +39,9 @@ function MonkeyProfile() {
 
     if (!monkey) return <p>Loading...</p>;
 
+    var upgrade = monkey.upgrades.find(upgrade => upgrade.path === 0 && upgrade.tier === 0);
+    var top, middle, bottom = 0;
+
     return (
         <div className="app">
             <div>
@@ -40,9 +49,10 @@ function MonkeyProfile() {
             </div>
 
             <div className="page-container">
-
-                <ProfileCard monkey = { monkey } />
-               
+                <div className="vert-align">
+                    <MonkeyUpgrades monkey={monkey} top={top} middle={middle} bottom={bottom} />
+                    <ProfileCard monkey={monkey} imagePath={"000"} prices={upgrade.costs} />
+                </div>
             </div>
 
             <div>

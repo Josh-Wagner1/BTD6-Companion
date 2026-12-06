@@ -24,3 +24,8 @@
     text-align: left;
     background-color: var(--panel);
 }
+
+.vert-align {
+    display: flex;
+    flex-direction: row;
+}

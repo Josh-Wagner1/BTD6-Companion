@@ -4,9 +4,10 @@
     --background: #00001e;
     --page-container: #29353C;
     --panel: #160f09;
+    --panel-heading: #241814;
     --panel-content: #2c241d;
     --panel-content2: #5e524c;
     --text: #ffffff;
-    --text-shadow: #5e524c;
+    --text-shadow: #000000;
     --panel-shadow: #5e524c
 }
