@@ -1,11 +1,26 @@
-function getIdFromUpgrades(top, middle, bottom) {
-    if (top > middle && top > bottom) {
-        return top + "00";
+class MonkeyIdHelper {
+
+    getImgId(top, middle, bottom) {
+        if (top > middle && top > bottom) {
+            return top + "00";
+        }
+        else if (middle > top && middle > bottom) {
+            return "0" + middle + "0";
+        }
+        else {
+            return "00" + bottom;
+        }
     }
-    else if (middle > top && middle > bottom) {
-        return "0" + middle + "0";
+
+    getUnderlayId(top, middle, bottom) {
+        if (top == 5 || middle == 5 || bottom == 5) {
+            return "UpgradeContainerT5";
+        }
+        else {
+            return "UpgradeContainerBlue";
+        }
     }
-    else {
-        return "00" + bottom;
-    }
-}
+};
+
+
+export default new MonkeyIdHelper()

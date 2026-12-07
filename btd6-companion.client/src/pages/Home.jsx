@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from "react-router";
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import EventBox from '../components/EventBox.jsx';
@@ -51,10 +52,12 @@ const Home = () => {
                     <h2 className="panel-heading">Browse</h2>
 
                     <div className="panel-content grid-layout">
-                        <div className="grid-item">
-                            <img src={images['../assets/pageIcons/Monkeys.png']} alt="Monkeys"></img>
-                            <p>Monkeys</p>
-                        </div>
+                        <Link to="/Monkeys">
+                            <div className="grid-item">
+                                <img src={images['../assets/pageIcons/Monkeys.png']} alt="Monkeys"></img>
+                                <p>Monkeys</p>
+                            </div>
+                        </Link>
                         <div className="grid-item">
                             <img src={images['../assets/pageIcons/Heroes.png']} alt="Heroes"></img>
                             <p>Heroes</p>

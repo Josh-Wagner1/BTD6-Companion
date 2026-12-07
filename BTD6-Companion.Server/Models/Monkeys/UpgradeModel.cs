@@ -1,6 +1,7 @@
 ﻿using BTD6_Companion.Server.Models.Attacks;
 using System.Diagnostics;
 using System.Globalization;
+using System.Timers;
 
 namespace BTD6_Companion.Server.Models.Monkeys
 {
@@ -12,8 +13,11 @@ namespace BTD6_Companion.Server.Models.Monkeys
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
 
-        public int Path { get; set; }
-        public int Tier { get; set; }
+        // Tiers
+        public int Top { get; set; }
+        public int Middle { get; set; }
+        public int Bottom { get; set; }
+
         public List<double> Costs { get; set; } = [0, 0, 0, 0];
 
         public double FootprintRadius { get; set; }
@@ -26,8 +30,9 @@ namespace BTD6_Companion.Server.Models.Monkeys
                             int monkeyId,
                             string name,
                             string description,
-                            int path,
-                            int tier,
+                            int top,
+                            int middle,
+                            int bottom,
                             List<double> costs,
                             double footprintRadius,
                             List<AttackModel>? attacks,
@@ -39,14 +44,15 @@ namespace BTD6_Companion.Server.Models.Monkeys
             Name = name;
             Description = description;
 
-            Path = path;
-            Tier = tier;
+            Top = top;
+            Middle = middle;
+            Bottom = bottom;
             Costs = costs;
 
             FootprintRadius = footprintRadius;
             
-            Attacks = attacks;
-            Abilities = abilities;
+            Attacks = attacks ?? new List<AttackModel>();
+            Abilities = abilities ?? new List<AbilityModel>();
         }
     }
 }

@@ -11,6 +11,7 @@ namespace BTD6_Companion.Server.Models.Base
         public double Debut { get; set; }
         public char? Hotkey { get; set; }
 
+        public UpgradeModel? Base { get; set; }
         public List<UpgradeModel>? Upgrades { get; set; }
         public List<UpgradeEffectModel>? UpgradeEffects { get; set; }
 
@@ -19,6 +20,7 @@ namespace BTD6_Companion.Server.Models.Base
                            string category,
                            double debut,
                            char? hotkey,
+                           UpgradeModel? baset = null,
                            List<UpgradeModel>? upgrades = null,
                            List<UpgradeEffectModel>? upgradeEffects = null)
         {
@@ -27,6 +29,7 @@ namespace BTD6_Companion.Server.Models.Base
             Category = category;
             Debut = debut;
             Hotkey = hotkey;
+            Base = baset;
             Upgrades = upgrades ?? new List<UpgradeModel>();
             UpgradeEffects = upgradeEffects ?? new List<UpgradeEffectModel>();
         }

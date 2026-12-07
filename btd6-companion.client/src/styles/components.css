@@ -1,9 +1,9 @@
 /* Specialised Components */
 
 .panel {
-    margin: 40px auto 0;
     padding: 10px;
     width: 95%;
+    gap: 10px;
 
     display: flex;
     flex-direction: column;
@@ -23,10 +23,16 @@
 }
 
 .panel-heading {
-    width: 95%;
+    width: 100%;
     text-align: left;
-    padding: 10px 0px;
+    padding: 10px 10px;
     gap: 15px;
+    background-color: var(--panel-heading);
+}
+
+.panel-heading--blank {
+    width: 95%;
+    background-color: transparent;
 }
 
 .panel-content {
@@ -41,7 +47,6 @@
 }
 
 .card {
-    margin: 40px auto 0;
     padding: 10px;
     width: 33%;
     min-width: 33%;
@@ -81,8 +86,8 @@
 }
 
 .card-table img {
-    max-width: 200px;
-    max-height: 200px;
+    max-width: auto;
+    max-height: 180px;
     object-fit: contain;
 }
 
@@ -105,8 +110,26 @@
 /* Overlaying image css*/
 .image-container {
     position: relative;
-    width: 150px;
-    height: 150px;
+    width: 90px;
+    height: 90px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.image-container:hover {
+    filter: brightness(1.2);
+}
+
+.image-container:active {
+    transform: scale(0.95);
+}
+
+.image-container:focus-visible {
+    outline: 2px solid var(--panel-shadow);
+    outline-offset: 3px;
 }
 
 .image-container img {
@@ -117,10 +140,25 @@
 }
 
 .base-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    max-width: 90px;
+    max-height: 90px;
     z-index: 1;
 }
 
 .overlay-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    max-width: 50px;
+    max-height: 50px;
+
     z-index: 2;
 }
 
@@ -133,6 +171,12 @@
     align-items: center;
 }
 
+.grid-layout--5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    text-align: center;
+}
+
 .grid-item {
     padding: 10px;
     grid-template-columns: 1fr;
@@ -143,6 +187,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    border: none;
+    outline: none;
+    background-color: transparent;
 }
 
 .grid-item--left {

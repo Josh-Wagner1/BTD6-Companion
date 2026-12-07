@@ -36,9 +36,9 @@ function Monkeys() {
 
             <div className="page-container">
                 <div className="panel panel--blank">
-                    <h1 className="panel-heading">Monkeys</h1>
+                    <h1 className="panel-heading panel-heading--blank">Monkeys</h1>
 
-                    <h2 className="panel-heading">Primary</h2>
+                    <h2 className="panel-heading panel-heading--blank">Primary</h2>
 
                     <div className="panel-content panel-content--blank grid-layout">
                         {monkeys
@@ -55,7 +55,7 @@ function Monkeys() {
                         ))}
                     </div>
 
-                    <h2 className="panel-heading">Military</h2>
+                    <h2 className="panel-heading panel-heading--blank">Military</h2>
 
                     <div className="panel-content panel-content--blank grid-layout">
                         {monkeys
@@ -72,7 +72,7 @@ function Monkeys() {
                             ))}
                     </div>
 
-                    <h2 className="panel-heading">Magic</h2>
+                    <h2 className="panel-heading panel-heading--blank">Magic</h2>
 
                     <div className="panel-content panel-content--blank grid-layout">
                         {monkeys
@@ -89,7 +89,7 @@ function Monkeys() {
                             ))}
                     </div>
 
-                    <h2 className="panel-heading">Support</h2>
+                    <h2 className="panel-heading panel-heading--blank">Support</h2>
 
                     <div className="panel-content panel-content--blank grid-layout">
                         {monkeys

@@ -1,9 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
 
-h1, h2, h3, a, th, td {
+/* =========================
+   Global typography
+========================= */
+
+h1, h2, h3, a, th, td, button {
     color: var(--text);
     text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
 }
+
+body {
+    margin: 0;
+    font-family: 'Luckiest Guy', cursive;
+}
+
+/* =========================
+   Paragraphs
+========================= */
 
 p {
     color: var(--text);
@@ -11,6 +24,10 @@ p {
     text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
     padding: 10px;
 }
+
+/* =========================
+   Lists
+========================= */
 
 li {
     color: var(--text);
@@ -24,7 +41,21 @@ ul {
     margin: 0;
 }
 
-body {
-    margin: 0;
-    font-family: 'Luckiest Guy';
+/* =========================
+   Buttons
+========================= */
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
 }
