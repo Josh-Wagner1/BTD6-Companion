@@ -29,12 +29,12 @@ namespace BTD6_Companion.Server.Services
 
         private static readonly List<AbilityModel> smfc = new List<AbilityModel>()
         {
-            new AbilityModel(2, 10, "SMFC", "ACTIVE", 15.0, 0, 50, null, null),
+            new AbilityModel(2, 10, "SMFC", "ACTIVE", 15.0, 50, null, null, null),
         };
 
         private static readonly List<AbilityModel> pmfc = new List<AbilityModel>()
         {
-            new AbilityModel(2, 10, "PMFC", "ACTIVE", 15.0, 0, 50, null, null),
+            new AbilityModel(2, 10, "PMFC", "ACTIVE", 15.0, 50, null, null, null),
         };
 
         private static readonly List<UpgradeConditionModel> conditions1xx = new List<UpgradeConditionModel>()

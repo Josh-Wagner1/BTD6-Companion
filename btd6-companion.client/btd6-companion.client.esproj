@@ -9,7 +9,6 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="src\assets\UI\" />
     <Folder Include="src\assets\updateArt\" />
     <Folder Include="src\assets\pageIcons\" />
     <Folder Include="src\routes\" />

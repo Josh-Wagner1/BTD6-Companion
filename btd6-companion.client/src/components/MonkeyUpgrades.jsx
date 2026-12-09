@@ -8,15 +8,15 @@ const images = import.meta.glob(
     }
 );
 
-const images2 = import.meta.glob(
-    "../assets/UI/*.{png,jpg,jpeg,svg}",
+const uiImages = import.meta.glob(
+    "../assets/UI/upgrades/*.{png,jpg,jpeg,svg}",
     {
         eager: true,
         import: "default"
     }
 );
 
-function MonkeyUpgrades({ monkey, onUpgradeSelect }) {
+function MonkeyUpgrades({ monkey, upgrd, onUpgradeSelect }) {
 
     return (
         <div className="panel">
@@ -31,7 +31,7 @@ function MonkeyUpgrades({ monkey, onUpgradeSelect }) {
                         key={index}
                     >
                         <div className="image-container">
-                            <img src={images2[`../assets/UI/${idHelper.getUnderlayId(upgrade.top, upgrade.middle, upgrade.bottom)}.png`]} className="base-image" alt="?" />
+                            <img src={uiImages[`../assets/UI/upgrades/${idHelper.getUnderlayImage(index, [upgrd.top, upgrd.middle, upgrd.bottom])}.png`]} className="base-image" alt="?" />
                             <img
                                 src={images[`../assets/towerArt/upgrades/${monkey.name}/${idHelper.getImgId(upgrade.top, upgrade.middle, upgrade.bottom)}_${monkey.name}_Icon.png`]}
                                 className="overlay-image"

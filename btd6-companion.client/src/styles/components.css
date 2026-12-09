@@ -35,6 +35,15 @@
     background-color: transparent;
 }
 
+.panel-heading--blank::after{
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: var(--text);
+    margin-top: 8px;
+}
+
 .panel-content {
     width: 100%;
     height: auto;

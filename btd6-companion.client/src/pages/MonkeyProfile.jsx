@@ -9,14 +9,6 @@ import Attack from "../components/AttackTable.jsx";
 import AbilityTable from "../components/AbilityTable.jsx";
 import idHelper from "../scripts/monkeyIdHelper"
 
-const images = import.meta.glob(
-    "../assets/towerArt/upgrades/*.{png,jpg,jpeg,svg}",
-    {
-        eager: true,
-        import: "default"
-    }
-);
-
 function MonkeyProfile() {
 
     const { name } = useParams();
@@ -79,18 +71,49 @@ function MonkeyProfile() {
     }, [name]);
     
     
-    const handleUpgradeSelect = (top, middle, bottom) => {
+    const handleUpgradeSelect = (Top, Middle, Bottom) => {
         setUpgrade(current => {
-            // Clicking the currently selected upgrade resets to base.
-            if (
-                current.top === top &&
-                current.middle === middle &&
-                current.bottom === bottom
-            ) {
-                return { top: 0, middle: 0, bottom: 0 };
+            const currentUpgrade = current ?? {
+                top: 0,
+                middle: 0,
+                bottom: 0
+            };
+
+            // Identify the selected path
+            const path = Top > 0 ? "top" :
+                Middle > 0 ? "middle" :
+                    Bottom > 0 ? "bottom" : null;
+
+            if (!path) return currentUpgrade;
+
+            const selectedTier = Math.max(Top, Middle, Bottom);
+
+            // Clicking the same tier deselects that path
+            const newUpgrade = {
+                ...currentUpgrade,
+                [path]: currentUpgrade[path] === selectedTier
+                    ? 0
+                    : selectedTier
+            };
+
+            const upgrades = Object.values(newUpgrade);
+
+            // Validate tier limits
+            if (upgrades.some(tier => tier < 0 || tier > 5)) {
+                return currentUpgrade;
             }
 
-            return { top, middle, bottom };
+            // Maximum two paths
+            if (upgrades.filter(tier => tier > 0).length > 2) {
+                return currentUpgrade;
+            }
+
+            // Only one path can exceed tier 2
+            if (upgrades.filter(tier => tier > 2).length > 1) {
+                return currentUpgrade;
+            }
+
+            return newUpgrade;
         });
     };
 
@@ -107,13 +130,40 @@ function MonkeyProfile() {
         return <p>Monkey profile unavailable.</p>;
     }
 
+    const selectedPath = upgrade ?? {
+        top: 0,
+        middle: 0,
+        bottom: 0
+    };
+
+    const highestTier = Math.max(
+        selectedPath.top,
+        selectedPath.middle,
+        selectedPath.bottom
+    );
+
     const selectedUpgrade =
-        upgrade.top === 0 && upgrade.middle === 0 && upgrade.bottom === 0
+        highestTier === 0
             ? monkey.base
-            : monkey.upgrades.find(u =>
-                u.top === upgrade.top &&
-                u.middle === upgrade.middle &&
-                u.bottom === upgrade.bottom
+            : monkey.upgrades?.find(u =>
+                (
+                    selectedPath.top === highestTier &&
+                    u.top === highestTier &&
+                    u.middle === 0 &&
+                    u.bottom === 0
+                ) ||
+                (
+                    selectedPath.middle === highestTier &&
+                    u.top === 0 &&
+                    u.middle === highestTier &&
+                    u.bottom === 0
+                ) ||
+                (
+                    selectedPath.bottom === highestTier &&
+                    u.top === 0 &&
+                    u.middle === 0 &&
+                    u.bottom === highestTier
+                )
             ) ?? monkey.base;
 
     return (
@@ -127,12 +177,12 @@ function MonkeyProfile() {
                 <h1 className="panel-heading panel-heading--blank">{monkey.name.replaceAll("_", " ") }</h1>
 
                 <div className="vert-align">
-                    <MonkeyUpgrades monkey={monkey} onUpgradeSelect={handleUpgradeSelect} />
+                    <MonkeyUpgrades monkey={monkey} upgrd={upgrade} onUpgradeSelect={handleUpgradeSelect} />
                     <ProfileCard
                         monkey={monkey}
                         upgrade={selectedUpgrade}
                         imagePath={upgrade
-                            ? idHelper.getImgId(upgrade.top, upgrade.middle, upgrade.bottom)
+                            ? idHelper.getImgId(selectedUpgrade.top, selectedUpgrade.middle, selectedUpgrade.bottom)
                             : "000"}
                         prices={selectedUpgrade.costs ?? monkey.base?.costs ?? [0, 0, 0, 0]}
                     />

@@ -10,8 +10,8 @@ namespace BTD6_Companion.Server.Models.Attacks
         public string Name { get; set; } = string.Empty;
         public string Type { get; set; } = "ACTIVE"; // ACTIVE or PASSIVE
         public double Duration { get; set; }
-        public double? Income { get; set; }
         public double Cooldown { get; set; }
+        public double? Income { get; set; }
         public int? MaxUsesPerRound { get; set; }
 
         public List<AttackModel>? Attacks { get; set; }
@@ -27,8 +27,8 @@ namespace BTD6_Companion.Server.Models.Attacks
                             string name,
                             string type,
                             double duration,
-                            double income,
                             double cooldown,
+                            double? income,
                             int? maxUsesPerRound,
                             List<AttackModel>? attacks)
         {
@@ -39,8 +39,9 @@ namespace BTD6_Companion.Server.Models.Attacks
             Type = type;
 
             Duration = duration;
-            Income = income;
             Cooldown = cooldown;
+
+            Income = income;
             MaxUsesPerRound = maxUsesPerRound;
 
             Attacks = attacks;

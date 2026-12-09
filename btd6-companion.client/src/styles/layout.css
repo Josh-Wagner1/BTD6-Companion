@@ -35,8 +35,10 @@
     display: flex;
     flex-direction: row;
     text-align: center;
+    gap: 20px;
 }
 
 .vert-align--full {
     width: 100%;
+    gap: 0px;
 }

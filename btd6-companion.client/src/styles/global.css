@@ -4,14 +4,16 @@
    Global typography
 ========================= */
 
-h1, h2, h3, a, th, td, button {
+a {
     color: var(--text);
-    text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
 }
 
 body {
     margin: 0;
     font-family: 'Luckiest Guy', cursive;
+
+    color: var(--text);
+    text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
 }
 
 /* =========================
@@ -20,8 +22,7 @@ body {
 
 p {
     color: var(--text);
-    font-size: 14px;
-    text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
+    font-size: 12px;
     padding: 10px;
 }
 
@@ -39,6 +40,18 @@ ul {
     list-style-position: inside;
     padding-left: 0;
     margin: 0;
+}
+
+/* =========================
+   Tables
+========================= */
+
+th {
+    font-size: 14px;
+}
+
+td {
+    font-size: 14px;
 }
 
 /* =========================
