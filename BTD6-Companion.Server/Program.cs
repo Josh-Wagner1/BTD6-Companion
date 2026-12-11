@@ -8,6 +8,9 @@ builder.Services.AddControllers();
 
 // Test Data service
 builder.Services.AddSingleton<MonkeyService>();
+builder.Services.AddSingleton<InstaService>();
+builder.Services.AddSingleton<PowerService>();
+builder.Services.AddSingleton<GiftService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

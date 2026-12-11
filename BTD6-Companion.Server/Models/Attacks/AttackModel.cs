@@ -4,7 +4,7 @@ namespace BTD6_Companion.Server.Models.Attacks
     {
         public int Id { get; set; } // PK
         public int UpgradeId { get; set; } // PK FK
-        public string Source { get; set; } = "BASE"; // Source can be BASE, ABILITY or MISC
+        public string Source { get; set; } = "BASE"; // Source can be BASE, ABILITY, POWER or MISC
 
         public string Name { get; set; } = string.Empty;
         public double Cooldown { get; set; }

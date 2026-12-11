@@ -3,6 +3,8 @@ using BTD6_Companion.Server.Models.Attacks;
 using BTD6_Companion.Server.Models.Base;
 using BTD6_Companion.Server.Models.Monkeys;
 
+// Will be replaced with SQL/NOSQL solution
+
 namespace BTD6_Companion.Server.Services
 {
     public class MonkeyService
