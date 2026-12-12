@@ -36,6 +36,7 @@
     flex-direction: row;
     text-align: center;
     gap: 20px;
+    align-items: center;
 }
 
 .vert-align--full {

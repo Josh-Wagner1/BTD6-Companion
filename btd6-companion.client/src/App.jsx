@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx';
 import Monkeys from './pages/Monkeys.jsx';
 import MonkeyProfile from './pages/MonkeyProfile.jsx';
 import Events from './pages/Events.jsx';
+import GiftCodes from './pages/GiftCodes.jsx'
 import NotFound from './pages/NotFound.jsx';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/Monkeys" element={<Monkeys />} />
                 <Route path="/Events" element={<Events />} />
+                <Route path="/GiftCodes" element={<GiftCodes />} />
 
                 {/* Dynamic Routes */}
                 <Route

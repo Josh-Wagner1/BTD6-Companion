@@ -6,10 +6,10 @@ namespace BTD6_Companion.Server.Services
     public class GiftService
     {
         // Sample instas from the dart monkey
-        private static readonly InstaModel d000 = new InstaModel(0, "Dart_Monkey", "0_0_0");
-        private static readonly InstaModel d500 = new InstaModel(5, "Dart_Monkey", "5_0_0");
-        private static readonly InstaModel d050 = new InstaModel(10, "Dart_Monkey", "0_5_0");
-        private static readonly InstaModel d005 = new InstaModel(15, "Dart_Monkey", "0_0_5");
+        private static readonly InstaModel d000 = new InstaModel(0, "Dart_Monkey", "000");
+        private static readonly InstaModel d500 = new InstaModel(5, "Dart_Monkey", "500");
+        private static readonly InstaModel d050 = new InstaModel(10, "Dart_Monkey", "050");
+        private static readonly InstaModel d005 = new InstaModel(15, "Dart_Monkey", "005");
 
         // Sample powers
         private static readonly PowerModel sms = new PowerModel(0, "Super_Monkey_Storm", false, false, "It's a bird. It's a plane. It's a squadron of flying super-powered laser-beamin' monkeys who destroy every single Bloon on screen and do big damage to MOAB-Class Bloons.", 100, 1, 0);

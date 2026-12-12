@@ -23,7 +23,11 @@ body {
 p {
     color: var(--text);
     font-size: 12px;
-    padding: 10px;
+}
+
+code {
+    background-color: var(--panel-heading);
+    padding: 2px;
 }
 
 /* =========================
