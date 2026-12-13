@@ -14,22 +14,8 @@ namespace BTD6_Companion.Server.Controllers
             _service = service;
         }
 
-        // GET: api/power/default
-        [HttpGet("default")]
-        public ActionResult GetDefault()
-        {
-            return Ok(_service.GetDefault());
-        }
-
-        // GET: api/power/default1
-        [HttpGet("default1")]
-        public ActionResult GetDefault1()
-        {
-            return Ok(_service.GetDefault1());
-        }
-
-        // GET: api/power/all
-        [HttpGet("all")]
+        // GET: api/power
+        [HttpGet]
         public ActionResult GetAll()
         {
             return Ok(_service.GetAll());

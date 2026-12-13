@@ -13,7 +13,6 @@ body {
     font-family: 'Luckiest Guy', cursive;
 
     color: var(--text);
-    text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
 }
 
 /* =========================
@@ -37,7 +36,6 @@ code {
 li {
     color: var(--text);
     font-size: 14px;
-    text-shadow: -1px -1px 0 var(--text-shadow), 1px -1px 0 var(--text-shadow), -1px 1px 0 var(--text-shadow), 1px 1px 0 var(--text-shadow);
 }
 
 ul {

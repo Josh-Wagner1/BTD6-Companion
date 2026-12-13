@@ -52,6 +52,11 @@ namespace BTD6_Companion.Server.Services
             new UpgradeConditionModel(3, 1, 16, 2, 0, 5),
         };
 
+        private static readonly List<UpgradeConditionModel> conditionsxx2 = new List<UpgradeConditionModel>()
+        {
+            new UpgradeConditionModel(3, 1, 1.5, 4, 0, 2),
+        };
+
         private static readonly List<UpgradeEffectModel> upgradeEffects = new List<UpgradeEffectModel>()
         {
             new UpgradeEffectModel(1, 1, "Projectile", "Pierce", "ADD", 1, conditions1xx),
@@ -61,11 +66,6 @@ namespace BTD6_Companion.Server.Services
             new UpgradeEffectModel(5, 11, "Projectile", "Range", "ADD", 8, null),
             new UpgradeEffectModel(6, 12, "Projectile", "Range", "ADD", 8, null),
             new UpgradeEffectModel(6, 12, "Projectile", "Knockback", "Multiply", 8, conditionsxx2),
-        };
-
-        private static readonly List<UpgradeConditionModel> conditionsxx2 = new List<UpgradeConditionModel>()
-        {
-            new UpgradeConditionModel(3, 1, 1.5, 4, 0, 2),
         };
 
         private static readonly UpgradeModel baset = new UpgradeModel(0, 1, "Dart Monkey", "Throws a single dart at nearby Bloons. Short range and low pierce but cheap.", 0, 0, 0, [170, 200, 215, 240], 6, attacks, []);

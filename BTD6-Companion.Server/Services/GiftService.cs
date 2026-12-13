@@ -33,18 +33,6 @@ namespace BTD6_Companion.Server.Services
             blooons, tripleDart, doublePower, theLot
         };
 
-        // GET Default Value
-        public GiftCodeModel GetDefault()
-        {
-            return blooons;
-        }
-
-        // GET List with 1 value
-        public List<GiftCodeModel> GetDefault1()
-        {
-            return new List<GiftCodeModel>() { blooons };
-        }
-
         // GET List with all values
         public List<GiftCodeModel> GetAll()
         {

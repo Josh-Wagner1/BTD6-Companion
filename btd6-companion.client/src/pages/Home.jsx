@@ -62,10 +62,12 @@ const Home = () => {
                             <img src={images['../assets/pageIcons/Heroes.png']} alt="Heroes"></img>
                             <p>Heroes</p>
                         </div>
-                        <div className="grid-item grid-item--icon">
-                            <img src={images['../assets/pageIcons/Powers.png']} alt="Powers"></img>
-                            <p>Powers</p>
-                        </div>
+                        <Link to="/Powers">
+                            <div className="grid-item grid-item--icon">
+                                <img src={images['../assets/pageIcons/Powers.png']} alt="Powers"></img>
+                                <p>Powers</p>
+                            </div>
+                        </Link>
                         <div className="grid-item grid-item--icon">
                             <img src={images['../assets/pageIcons/Maps.png']} alt="Maps"></img>
                             <p>Maps</p>

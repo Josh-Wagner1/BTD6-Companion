@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import { useMonkeys } from "../hooks/useMonkeys";
+
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 
@@ -12,21 +13,11 @@ const images = import.meta.glob(
 );
 
 function Monkeys() {
+    const { monkeys, loading, error } = useMonkeys();
 
-    const [monkeys, setMonkeys] = useState([]);
-
-    useEffect(() => {
-        fetch("/api/monkey")
-            .then(response => {
-                if (!response.ok)
-                    throw new Error("Failed to retrieve monkeys");
-
-                return response.json();
-            })
-            .then(data => setMonkeys(data))
-            .catch(error => console.error(error));
-
-    }, []);
+    // TODO add proper loading and error handling pages
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>{error}</p>;
 
     return (
         <div className="app">

@@ -20,25 +20,13 @@ namespace BTD6_Companion.Server.Services
             sms, mb, bc
         };
 
-        // GET Default Value
-        public PowerModel GetDefault()
-        {
-            return sms;
-        }
-
-        // GET List with 1 value
-        public List<PowerModel> GetDefault1()
-        {
-            return new List<PowerModel>() { sms };
-        }
-
         // GET List with all values
         public List<PowerModel> GetAll()
         {
             return powers;
         }
 
-        // FETCH 1 by name
+        // GET 1 by name
         public PowerModel? GetByName(string name)
         {
             return powers.FirstOrDefault(

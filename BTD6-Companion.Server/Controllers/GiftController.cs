@@ -14,29 +14,15 @@ namespace BTD6_Companion.Server.Controllers
             _service = service;
         }
 
-        // GET: api/gift/default
-        [HttpGet("default")]
-        public ActionResult GetDefault()
-        {
-            return Ok(_service.GetDefault());
-        }
-
-        // GET: api/gift/default1
-        [HttpGet("default1")]
-        public ActionResult GetDefault1()
-        {
-            return Ok(_service.GetDefault1());
-        }
-
-        // GET: api/gift/all
-        [HttpGet("all")]
+        // GET
+        [HttpGet]
         public ActionResult GetAll()
         {
             return Ok(_service.GetAll());
         }
 
         // GET: api/gift/{code}
-        [HttpGet("{code}")]
+        [HttpGet("{code:int}")]
         public ActionResult GetByCode(string code)
         {
             var gift = _service.GetByCode(code);

@@ -36,10 +36,22 @@
     flex-direction: row;
     text-align: center;
     gap: 20px;
-    align-items: center;
+    align-items: anchor-center;
 }
 
 .vert-align--full {
     width: 100%;
     gap: 0px;
+}
+
+.left-align {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.right-align {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }

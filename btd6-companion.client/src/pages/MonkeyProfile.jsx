@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams } from "react-router";
+import { useMonkey } from "../hooks/useMonkey";
 
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
-import ProfileCard from "../components/ProfileCard.jsx";
+import ProfileCard from "../components/MonkeyProfileCard.jsx";
 import MonkeyUpgrades from "../components/MonkeyUpgrades.jsx";
 import Attack from "../components/AttackTable.jsx";
 import AbilityTable from "../components/AbilityTable.jsx";
@@ -13,62 +14,12 @@ function MonkeyProfile() {
 
     const { name } = useParams();
 
-    const [monkey, setMonkey] = useState(null);
+    const { monkey, loading, error } = useMonkey(name);
     const [upgrade, setUpgrade] = useState({
         top: 0,
         middle: 0,
         bottom: 0
     });
-
-    const [error, setError] = useState(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function fetchMonkey() {
-            try {
-                setLoading(true);
-                setError(null);
-                setMonkey(null);
-
-                const response = await fetch(`/api/monkey/${name}`, {
-                    signal: controller.signal
-                });
-
-                if (!response.ok) {
-                    throw new Error(
-                        response.status === 404
-                            ? "Monkey not found."
-                            : `Failed to load monkey (${response.status}).`
-                    );
-                }
-
-                const data = await response.json();
-
-                if (!data) {
-                    throw new Error("No monkey data was returned.");
-                }
-
-                setMonkey(data);
-
-            } catch (err) {
-                if (err.name !== "AbortError") {
-                    setError(err.message);
-                    console.error("Failed to fetch monkey:", err);
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        fetchMonkey();
-
-        return () => controller.abort();
-
-    }, [name]);
     
     
     const handleUpgradeSelect = (Top, Middle, Bottom) => {
@@ -117,7 +68,7 @@ function MonkeyProfile() {
         });
     };
 
-    // Handle loading and errors before accessing monkey properties
+    // TODO add proper loading and error handling pages
     if (loading) {
         return <p>Loading monkey profile...</p>;
     }
