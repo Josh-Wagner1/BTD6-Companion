@@ -9,8 +9,24 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="src\routes\**" />
+    <TypeScriptConfiguration Remove="src\routes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\assets\cosmetics\heroSkins\" />
+    <Folder Include="src\assets\cosmetics\emotes\" />
+    <Folder Include="src\assets\cosmetics\flags\" />
+    <Folder Include="src\assets\cosmetics\moabSkins\" />
+    <Folder Include="src\assets\cosmetics\music\" />
+    <Folder Include="src\assets\cosmetics\upgradeFX\" />
+    <Folder Include="src\assets\cosmetics\teamFlair\" />
+    <Folder Include="src\assets\cosmetics\projectile\" />
+    <Folder Include="src\assets\cosmetics\profileBanner\" />
+    <Folder Include="src\assets\cosmetics\powerSkin\" />
+    <Folder Include="src\assets\cosmetics\popFX\" />
+    <Folder Include="src\assets\cosmetics\placeFX\" />
+    <Folder Include="src\assets\cosmetics\pets\" />
     <Folder Include="src\assets\updateArt\" />
     <Folder Include="src\assets\pageIcons\" />
-    <Folder Include="src\routes\" />
   </ItemGroup>
 </Project>

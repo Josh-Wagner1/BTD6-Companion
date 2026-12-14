@@ -6,10 +6,6 @@ namespace BTD6_Companion.Server.Services
 {
     public class InstaService
     {
-        //-----------------------------
-        // Part 1 Instas
-        //-----------------------------
-
         // All instas for the dart monkey
         private static readonly InstaModel d000 = new InstaModel(0, "Dart_Monkey", "0_0_0");
         private static readonly InstaModel d500 = new InstaModel(5, "Dart_Monkey", "5_0_0");

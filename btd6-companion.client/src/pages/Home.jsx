@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from "react-router";
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
@@ -51,7 +50,7 @@ const Home = () => {
                 <div className="panel">
                     <h2 className="panel-heading">Browse</h2>
 
-                    <div className="panel-content grid-layout">
+                    <div className="panel-content grid-layout vert-align">
                         <Link to="/Monkeys">
                             <div className="grid-item grid-item--icon">
                                 <img src={images['../assets/pageIcons/Monkeys.png']} alt="Monkeys"></img>

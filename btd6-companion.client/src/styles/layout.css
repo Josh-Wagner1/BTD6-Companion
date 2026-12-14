@@ -44,6 +44,10 @@
     gap: 0px;
 }
 
+.vert-align--no-gap {
+    gap: 0px;
+}
+
 .left-align {
     display: flex;
     flex-direction: column;
